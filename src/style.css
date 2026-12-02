@@ -1,0 +1,134 @@
+:root {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.55;
+  color: #172d31;
+  background: #f3f7f5;
+  font-synthesis: none;
+  --verde: #12564d;
+  --verde-escuro: #0d4039;
+  --borda: #cadbd5;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, h3 { line-height: 1.2; }
+h1 { font-size: clamp(1.9rem, 5vw, 3rem); margin: 0 0 1.25rem; word-break: normal; }
+h2 { font-size: 1.35rem; margin: 1.9rem 0 .65rem; }
+h3 { font-size: 1.07rem; margin: 0 0 .5rem; }
+p, ol, ul { margin: .65rem 0 1rem; }
+li + li { margin-top: .25rem; }
+a { color: var(--verde); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid #9b3c11; outline-offset: 4px; }
+h1:focus { outline: none; }
+
+.largura { width: min(100% - 2rem, 46rem); margin-inline: auto; }
+.topo { border-bottom: 1px solid var(--borda); background: #fff; }
+.barra-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .35rem 1rem;
+  min-height: 4rem;
+  padding-block: .45rem;
+}
+.barra-topo a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.marca { color: #172d31; font-weight: 750; text-decoration: none; gap: .45rem; }
+.marca span { color: var(--verde); font-size: .76rem; }
+.conteudo {
+  margin-block: clamp(1rem, 5vw, 2.75rem) 1.5rem;
+  padding: clamp(1rem, 5vw, 2.5rem);
+  border: 1px solid var(--borda);
+  border-radius: 1rem;
+  background: #fff;
+  min-height: 14rem;
+}
+.introducao { font-size: 1.15rem; font-weight: 650; }
+.rodape { padding-bottom: 2rem; color: #3c5558; font-size: .9rem; }
+.modo-teste { color: #734010; font-weight: 700; margin-block: 0 .7rem; }
+
+.pular { position: absolute; z-index: 1; top: .5rem; left: .5rem; padding: .5rem 1rem; background: #fff; }
+.pular:not(:focus) { clip-path: inset(50%); }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.campo { display: grid; gap: .35rem; margin: 1.25rem 0; }
+.campo label { font-weight: 650; }
+input[type="text"], textarea {
+  border: 1px solid #5a7774;
+  border-radius: .45rem;
+  color: inherit;
+  background: #fff;
+  font: inherit;
+  padding: .65rem .75rem;
+  width: 100%;
+}
+input[type="text"] { max-width: 20rem; }
+textarea { resize: vertical; }
+input[type="radio"], input[type="checkbox"] {
+  accent-color: var(--verde);
+  width: 1.2rem;
+  height: 1.2rem;
+  margin: 0;
+  flex-shrink: 0;
+}
+.opcoes label, .marcacao {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  min-height: 2.75rem;
+  padding: .45rem .55rem;
+  cursor: pointer;
+}
+.opcoes label:has(:checked), .marcacao:has(:checked) { background: #e1f1e9; border-radius: .4rem; }
+.pergunta {
+  min-inline-size: 0;
+  margin: 1.35rem 0;
+  padding: .4rem .65rem .7rem;
+  border: 1px solid var(--borda);
+  border-radius: .55rem;
+}
+.pergunta legend { padding: 0 .15rem; font-weight: 700; }
+.pergunta p { padding: 0 .15rem; }
+.progresso { display: grid; gap: .35rem; }
+progress { display: block; width: 100%; height: .9rem; accent-color: var(--verde); }
+
+.botoes { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.4rem; }
+button {
+  min-height: 2.75rem;
+  padding: .6rem 1rem;
+  border: 1px solid var(--verde);
+  border-radius: .5rem;
+  background: var(--verde);
+  color: #fff;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { background: var(--verde-escuro); }
+button.secundario { background: #fff; color: var(--verde); }
+button.secundario:hover:not(:disabled) { background: #e1f1e9; }
+button:disabled { opacity: .75; cursor: wait; }
+.erro { color: #80231c; border-left: .25rem solid currentColor; background: #fff1ee; padding: .7rem; }
+
+.placar { background: #e1f1e9; border-radius: .6rem; padding: 1.1rem; display: grid; gap: .2rem; }
+.placar strong { font-size: 2.3rem; line-height: 1.1; }
+.escala { font-size: .95rem; font-weight: 500; }
+.dimensoes { display: grid; gap: .7rem; }
+.painel { border: 1px solid var(--borda); border-radius: .55rem; padding: 1rem; min-width: 0; }
+.painel p:last-child { margin-bottom: 0; }
+.acoes { list-style: none; padding: 0; }
+.acoes > li + li { margin-top: .7rem; }
+.sumario { border-left: .25rem solid var(--borda); }
+section[id] { scroll-margin-top: 1rem; }
+
+@media (min-width: 36rem) {
+  .dimensoes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .opcoes { display: flex; flex-wrap: wrap; gap: .15rem .35rem; }
+}
