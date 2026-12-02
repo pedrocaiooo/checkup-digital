@@ -3,6 +3,7 @@
 // Uso: node scripts/export.mjs [--incluir-teste] [--local]
 // Saída: exports/diagnosticos-<data>.csv e exports/satisfacao-<data>.csv (pasta ignorada pelo git).
 import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { mkdirSync, writeFileSync } from 'node:fs';
 
 const incluirTeste = process.argv.includes('--incluir-teste');
@@ -10,10 +11,12 @@ const alvo = process.argv.includes('--local') ? '--local' : '--remote';
 const filtro = incluirTeste ? '' : ' WHERE is_teste = 0';
 
 function consultar(sql) {
+  // Chama o wrangler via node (sem shell) para não quebrar o argumento --command no Windows.
+  const bin = fileURLToPath(new URL('../node_modules/wrangler/bin/wrangler.js', import.meta.url));
   const out = execFileSync(
-    'npx',
-    ['wrangler', 'd1', 'execute', 'checkup-digital', alvo, '--json', '--command', sql],
-    { encoding: 'utf8', shell: process.platform === 'win32', maxBuffer: 64 * 1024 * 1024 },
+    process.execPath,
+    [bin, 'd1', 'execute', 'checkup-digital', alvo, '--json', '--command', sql],
+    { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 },
   );
   const ini = out.indexOf('[');
   const dados = JSON.parse(out.slice(ini));
