@@ -14,6 +14,8 @@ export function App({ inicial, guia }: { inicial: Participacao; guia: boolean })
   const [ocupado, mudarOcupado] = useState(false);
   const [erro, mudarErro] = useState('');
   const tituloRef = useRef<HTMLHeadingElement>(null);
+  const codigoRef = useRef<HTMLInputElement>(null);
+  const emAndamento = useRef(false);
   const { etapa, codigo, bloco, diagnostico, avaliacao } = participacao;
   const titulo = guia ? GUIA.titulo : {
     inicio: SITE.nome,
@@ -32,12 +34,18 @@ export function App({ inicial, guia }: { inicial: Participacao; guia: boolean })
     if (!guia || !window.location.hash) tituloRef.current?.focus();
   }, [titulo, guia]);
 
+  useEffect(() => {
+    if (erro && !ocupado) codigoRef.current?.focus();
+  }, [erro, ocupado]);
+
   function atualizar(proxima: Participacao) {
     guardarParticipacao(proxima);
     mudarParticipacao(proxima);
   }
 
   async function executar(acao: () => Promise<void>) {
+    if (emAndamento.current) return;
+    emAndamento.current = true;
     mudarOcupado(true);
     mudarErro('');
     try {
@@ -45,6 +53,7 @@ export function App({ inicial, guia }: { inicial: Participacao; guia: boolean })
     } catch (falha) {
       mudarErro(falha instanceof Error ? falha.message : 'Ocorreu um erro. Tente novamente.');
     } finally {
+      emAndamento.current = false;
       mudarOcupado(false);
     }
   }
@@ -53,6 +62,7 @@ export function App({ inicial, guia }: { inicial: Participacao; guia: boolean })
     evento.preventDefault();
     if (!codigo.trim()) {
       mudarErro('Informe o código do seu convite.');
+      codigoRef.current?.focus();
       return;
     }
     void executar(async () => {
@@ -71,8 +81,8 @@ export function App({ inicial, guia }: { inicial: Participacao; guia: boolean })
   }
 
   function salvarDiagnostico(dados: DiagnosticoPayload) {
-    atualizar({ ...participacao, etapa: 'envio', diagnostico: dados });
     void executar(async () => {
+      atualizar({ ...participacao, etapa: 'envio', diagnostico: dados });
       await enviar('diagnosticos', dados);
       atualizar({ ...participacao, etapa: 'resultado', diagnostico: dados });
     });
@@ -93,8 +103,8 @@ export function App({ inicial, guia }: { inicial: Participacao; guia: boolean })
   }
 
   function salvarAvaliacao(dados: SatisfacaoPayload) {
-    atualizar({ ...participacao, etapa: 'envio-avaliacao', avaliacao: dados });
     void executar(async () => {
+      atualizar({ ...participacao, etapa: 'envio-avaliacao', avaliacao: dados });
       await enviar('satisfacao', dados);
       encerrar('avaliado');
     });
@@ -112,7 +122,7 @@ export function App({ inicial, guia }: { inicial: Participacao; guia: boolean })
             <form onSubmit={validarCodigo}>
               <div className="campo">
                 <label htmlFor="codigo">{TEXTO_INICIO.rotuloCodigo}</label>
-                <input id="codigo" type="text" value={codigo} onChange={(evento) => {
+                <input id="codigo" ref={codigoRef} type="text" value={codigo} onChange={(evento) => {
                   atualizar({ ...participacao, codigo: evento.currentTarget.value.toUpperCase() });
                   mudarErro('');
                 }} aria-describedby="codigo-ajuda" required maxLength={64} autoCapitalize="characters" autoComplete="off" spellCheck={false} disabled={ocupado} />
@@ -150,7 +160,7 @@ export function App({ inicial, guia }: { inicial: Participacao; guia: boolean })
             avancar={proximoBloco} />
         );
       case 'envio':
-        return diagnostico && <Envio ocupado={ocupado} tentar={() => salvarDiagnostico(diagnostico)} />;
+        return diagnostico && <Envio pendencia="O envio do seu diagnóstico ainda não foi confirmado." ocupado={ocupado} tentar={() => salvarDiagnostico(diagnostico)} />;
       case 'resultado':
         return diagnostico && (
           <Resultado respostas={diagnostico.respostas} avancar={() => atualizar({ ...participacao, etapa: 'plano' })} />
@@ -175,7 +185,7 @@ export function App({ inicial, guia }: { inicial: Participacao; guia: boolean })
         );
       }
       case 'envio-avaliacao':
-        return avaliacao && <Envio ocupado={ocupado} tentar={() => salvarAvaliacao(avaliacao)} />;
+        return avaliacao && <Envio pendencia="O envio da sua avaliação ainda não foi confirmado." ocupado={ocupado} tentar={() => salvarAvaliacao(avaliacao)} />;
       case 'encerramento':
         return (
           <>
@@ -213,10 +223,12 @@ export function App({ inicial, guia }: { inicial: Participacao; guia: boolean })
   );
 }
 
-function Envio({ ocupado, tentar }: { ocupado: boolean; tentar: () => void }) {
+function Envio({ pendencia, ocupado, tentar }: { pendencia: string; ocupado: boolean; tentar: () => void }) {
+  if (ocupado) return <p role="status">Enviando…</p>;
   return (
-    <div className="botoes">
-      {ocupado ? <p role="status">Enviando…</p> : <button onClick={tentar}>Tentar novamente</button>}
-    </div>
+    <>
+      <p>{pendencia} Toque em Tentar novamente.</p>
+      <div className="botoes"><button onClick={tentar}>Tentar novamente</button></div>
+    </>
   );
 }

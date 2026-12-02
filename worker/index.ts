@@ -11,6 +11,8 @@ interface Env {
 
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const dataIso = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/;
+const LIMITE_CORPO_BYTES = 64 * 1024;
+const TOLERANCIA_ACEITE_MS = 5 * 60 * 1000;
 
 function json(dados: object, status = 200) {
   return Response.json(dados, { status, headers: { 'Cache-Control': 'no-store' } });
@@ -44,7 +46,9 @@ async function salvarDiagnostico(db: D1Database, corpo: Record<string, unknown>)
     return erro('Os dados da participação estão incompletos ou inválidos.', 400);
   }
   const data = new Date(aceiteEm);
-  if (!Number.isFinite(data.getTime()) || data.toISOString().replace('.000Z', 'Z') !== aceiteEm.replace('.000Z', 'Z')) {
+  const instante = data.getTime();
+  if (!Number.isFinite(instante) || instante > Date.now() + TOLERANCIA_ACEITE_MS ||
+      data.toISOString().replace('.000Z', 'Z') !== aceiteEm.replace('.000Z', 'Z')) {
     return erro('A data do aceite é inválida.', 400);
   }
   if (questionarioVersao !== QUESTIONARIO_VERSAO || regrasVersao !== REGRAS_VERSAO) {
@@ -126,6 +130,34 @@ const rotas = new Map([
   ['/api/satisfacao', salvarSatisfacao],
 ]);
 
+async function lerJsonLimitado(request: Request): Promise<unknown> {
+  if (Number(request.headers.get('Content-Length')) > LIMITE_CORPO_BYTES) {
+    return erro('Dados grandes demais.', 413);
+  }
+  if (!request.body) return null;
+
+  const leitor = request.body.getReader();
+  const bytes = new Uint8Array(LIMITE_CORPO_BYTES);
+  let tamanho = 0;
+  try {
+    for (;;) {
+      const { done, value } = await leitor.read();
+      if (done) break;
+      if (tamanho + value.byteLength > LIMITE_CORPO_BYTES) {
+        void leitor.cancel().catch(() => {});
+        return erro('Dados grandes demais.', 413);
+      }
+      bytes.set(value, tamanho);
+      tamanho += value.byteLength;
+    }
+    return JSON.parse(new TextDecoder().decode(bytes.subarray(0, tamanho)));
+  } catch {
+    return null;
+  } finally {
+    leitor.releaseLock();
+  }
+}
+
 export default {
   async fetch(request, env) {
     const rota = rotas.get(new URL(request.url).pathname);
@@ -135,7 +167,8 @@ export default {
       return erro('Envie os dados no formato JSON.', 415);
     }
 
-    const corpo: unknown = await request.json().catch(() => null);
+    const corpo = await lerJsonLimitado(request);
+    if (corpo instanceof Response) return corpo;
     if (!ehObjeto(corpo)) return erro('Os dados enviados são inválidos.', 400);
 
     try {
