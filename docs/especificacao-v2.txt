@@ -1,0 +1,259 @@
+
+DOCUMENTO DE PROJETO  /  VERSÃO 2.0
+Check-up Digital
+Segurança da Informação para Pequenos Negócios
+Plano de extensão e especificação técnica do MVP
+Universidade Federal da Paraíba (UFPB) • Ciência da ComputaçãoUCE – Projeto Integrado I • 2026.2Professoras orientadoras: Danielle Rousy e Yuska Paola
+Proposta de valor
+Aplicação web gratuita que ajuda pequenos empreendedores a identificar hábitos digitais de risco e receber recomendações personalizadas e um checklist de ações. O diagnóstico é educativo, baseado em respostas autorrelatadas, e não constitui auditoria ou certificação de segurança.
+Parâmetro
+Definição atualizada
+Modalidade
+Prestação de serviço — assessoria
+Área temática / ODS
+Tecnologia e produção / ODS 9 — Indústria, inovação e infraestrutura
+Público e meta
+5 pequenos negócios externos à UFPB; preferencialmente 1 responsável adulto por negócio
+Produto principal
+Aplicação web responsiva, sem login para participantes
+Carga / custo previstos
+20h de atividades da ação / R$ 0,00 de custo incremental
+Local / equipe
+Remoto / 4 ou 5 integrantes; nomes e atribuições a confirmar
+Prazo de trabalho
+30/11 a 07/12/2026, sujeito à confirmação das orientadoras
+Status e controle de versão
+Versão 2.0 substitui a versão 1.0 como referência de desenvolvimento. A meta foi reduzida de 15 participantes para 5 negócios; a aplicação deixou de ser opcional. O cronograma original de 14–28/11 encerrou-se; a apresentação no onboarding era 05/12. Confirmar a aceitação da nova meta, prazo de 07/12 e apresentação. Este é um plano, não um relato de execução: nenhum resultado ou presença é presumido.
+
+01 / Proposta acadêmica
+Motivação e resumo
+Pequenos negócios dependem de redes sociais, aplicativos de mensagens, e-mails e serviços digitais para atender clientes. Hábitos inadequados podem expor contas, dispositivos e informações a perdas, fraudes e interrupções. O Check-up Digital oferece uma assessoria remota e acessível: o participante responde ao diagnóstico, recebe uma devolutiva individual com ações priorizadas e avalia a utilidade da solução. A equipe consolida resultados descritivos e evidências em relatório final.
+Objetivo geral
+Promover a adoção de boas práticas de proteção no uso de tecnologias por microempreendedores, trabalhadores autônomos e pequenos negócios, por meio da identificação de hábitos de risco e da oferta de orientações preventivas.
+Objetivos específicos
+Identificar hábitos de risco relativos a senhas, dispositivos, atualizações e atenção preventiva; complementar com autenticação em duas etapas, backups e recuperação de contas.
+Fornecer diagnóstico individual e recomendações acionáveis adequadas às respostas.
+Disponibilizar checklist de melhorias que o empreendedor consiga aplicar sem conhecimentos técnicos prévios.
+Avaliar clareza, facilidade de uso e utilidade percebida da solução.
+Consolidar indicadores, evidências e aprendizados da ação sem identificar os participantes no relatório público.
+Público, parceria e resultados esperados
+MEIs, autônomos e responsáveis adultos por pequenos negócios que utilizam ferramentas digitais. Meta: cinco negócios distintos, com convite direto via WhatsApp ou e-mail; nenhuma parceria institucional confirmada. Pretende-se obter cinco diagnósticos válidos, cinco devolutivas individuais e, idealmente, cinco avaliações. Meta indicativa de satisfação média: pelo menos 4/5, sem ocultar resultados abaixo da meta.
+Fundamentação extensionista
+A Resolução CONSEPE nº 02/2022, arts. 2º, 3º e 11, orienta a interação com a comunidade externa, inclui assessoria como prestação de serviços e recomenda difusão de produtos à sociedade. O onboarding da UCE (pp. 18 e 30) exige registro da execução, avaliação, artefatos e relatório final. A devolutiva ao participante é essencial: a atividade não se limita a coletar dados.
+Palavras-chave: Cibersegurança; Empreendedorismo; Conscientização; Prevenção; Tecnologia.
+
+02 / Produto e experiência do usuário
+Fluxo principal
+Etapa
+Experiência esperada
+1. Convite
+Responsável recebe link, explicação da finalidade e duração estimada.
+2. Participação
+Lê aviso de privacidade, aceita voluntariamente participar e informa código do negócio.
+3. Diagnóstico
+Responde aos itens da escala e perguntas complementares, com progresso visível.
+4. Resultado
+Visualiza pontuação educativa geral e por dimensão, pontos fortes e hábitos a melhorar.
+5. Plano de ação
+Recebe recomendações por regra e marca ações do checklist; acesso ao guia de referência.
+6. Avaliação
+Responde à satisfação sem precisar criar conta; registro vinculado a código pseudônimo.
+7. Encerramento
+Equipe exporta dados e registra atendimento e entrega da devolutiva.
+MVP obrigatório
+Página inicial, aviso de participação, questionário, tela de resultado, recomendações, checklist e avaliação integrada.
+Persistência de diagnósticos e avaliações em armazenamento privado; exportação CSV ou visualização restrita à equipe.
+Interface adaptada ao celular, sem instalação, sem login para o público e sem cobrança.
+Fora do escopo
+IA generativa, login/cadastro, recuperação de senha, histórico público, dashboard administrativo complexo, e-mails automáticos, pagamentos, pentest, auditoria de contas, certificação ou suporte contínuo. Não solicitar acesso a contas ou dispositivos reais.
+Experiência desejada
+Em uma sessão curta, o empreendedor recebe um resultado compreensível e sabe quais medidas priorizar. O checklist registra intenção ou autodeclaração de conclusão, não comprova execução técnica. O guia digital pode ser incorporado à aplicação e disponibilizado também em PDF para a entrega acadêmica.
+
+03 / Instrumentos e pontuação
+MA_01 — Security Behavior Intentions Scale (SeBIS)
+Egelman e Peer (2015): 16 itens, quatro dimensões (escolha de senhas, proteção de dispositivos, atualização e atenção preventiva), respostas em cinco níveis de frequência. O original apresenta evidências de validação; a tradução/adaptação para português deve ser identificada como tal, sem alegação de validação brasileira. Consultar o artigo original para os enunciados, dimensões e itens invertidos antes de publicar. Não substituir a escala por perguntas próprias sem declarar a alteração.
+Regra de implementação da pontuação
+Cadastrar os itens em configuração versionada: id, texto revisado, dimensão, direção (normal/invertida) e referência. Opções: nunca = 1, raramente = 2, às vezes = 3, frequentemente = 4, sempre = 5.
+Item invertido: escore = 6 − resposta; item normal: escore = resposta. Calcular média global dos 16 itens e média de cada dimensão, sem arredondamento intermediário. Exigir respostas completas para pontuação; não imputar faltantes.
+Exibição opcional de 0–100: (média − 1) × 25, arredondada apenas na tela. Trata-se de transformação de apresentação própria, não de ponto de corte validado. Guardar médias originais e versão do questionário.
+Não criar categorias de risco clínico/técnico nem apresentar o escore como probabilidade de incidente. Mostrar texto educativo e priorizar recomendações pelos itens respondidos.
+Complemento — perguntas próprias
+Autenticação em duas etapas, backup, recuperação de contas e perfil profissional; oferecer “não sei/não se aplica” quando pertinente. Analisar separadamente, sem misturar ao escore SeBIS. Não pedir senhas, códigos, CNPJ, documentos ou dados de clientes.
+MA_02 — Satisfação (autoria própria)
+Escala de 1 a 5 (discordo totalmente a concordo totalmente):
+Foi fácil responder ao questionário.
+O resultado apresentado foi claro.
+As recomendações foram úteis para o negócio.
+Aprendi algo novo sobre segurança digital.
+Pretendo implementar pelo menos uma recomendação.
+Comentário opcional: o que foi mais útil ou poderia melhorar? Métricas: número de respostas, média por item e global, proporção 4–5. Intenção não é comportamento efetivo. Reaplicar SeBIS após intervalo adequado apenas se viável e acordado; não alegar melhora imediata.
+
+04 / Regras de recomendações
+Motor determinístico, sem IA
+Cada resposta gera, quando pertinente, uma regra de orientação. Um item SeBIS com escore corrigido 1 ou 2 sinaliza prioridade alta; 3 sinaliza oportunidade; 4 ou 5 indica prática frequente. Estes limiares são heurísticas educativas da equipe, não validados. Perguntas complementares “não” ou “não sei” geram orientação correspondente; “não se aplica” não gera alerta.
+Sinal identificado
+Orientação acionável / checklist
+Reutilização ou fragilidade de senha
+Criar senhas longas e únicas; considerar gerenciador de senhas.
+Autenticação em duas etapas ausente
+Ativar 2FA nas contas de e-mail e redes sociais comerciais; guardar recuperação com segurança.
+Bloqueio de dispositivo inadequado
+Ativar bloqueio de tela e exigir autenticação ao desbloquear.
+Atualizações pouco frequentes
+Ativar atualizações automáticas e instalar correções de fontes oficiais.
+Atenção insuficiente a links e mensagens
+Verificar remetente e confirmar pedidos por canal independente antes de clicar ou transferir valores.
+Backup ausente ou desconhecido
+Definir cópias periódicas e testar restauração de arquivos importantes.
+Recuperação de contas não preparada
+Revisar meios de recuperação e manter códigos de emergência em local seguro.
+Comportamento da tela de resultado
+Exibir pontuação e médias por dimensão, explicação simples e principais ações priorizadas. Mostrar no máximo três ações prioritárias em destaque e as demais no checklist.
+Eliminar recomendações duplicadas por ID, ordenar por prioridade e aplicar desempate estável. Se não houver alertas, incentivar manutenção das boas práticas.
+Cada ação contém título, motivo, passos curtos e fonte confiável (CERT.br). Permitir marcar/desmarcar; distinguir conclusão autodeclarada de verificação técnica.
+Se houver falha de persistência, informar e oferecer nova tentativa, sem duplicar registros. Não afirmar que o diagnóstico foi salvo quando não foi.
+Critério de aceite: respostas de teste opostas devem produzir recomendações diferentes e coerentes; mesmas respostas e mesma versão produzem o mesmo resultado.
+
+05 / Implementação e arquitetura
+Requisitos funcionais
+ID
+Requisito / critério de aceite
+RF01
+Apresentação e aceite voluntário antes de iniciar; recusa encerra sem salvar diagnóstico.
+RF02
+Questionário navegável no celular; validação de todos os itens obrigatórios.
+RF03
+Cálculo correto de média e inversões; testes com extremos e casos mistos.
+RF04
+Resultado e recomendações personalizadas conforme regras da seção 04.
+RF05
+Checklist utilizável e guia acessível; marcações podem ficar na sessão/localmente.
+RF06
+Persistir diagnóstico e satisfação com código e versão; impedir duplicação por reenvio.
+RF07
+Avaliação de satisfação após a devolutiva; confirmar envio e permitir encerramento.
+RF08
+Exportar dados para análise por acesso privado; nenhum dado de outro negócio visível ao público.
+Arquitetura sugerida (não obrigatória)
+Next.js + TypeScript para interface e lógica; banco gerenciado (ex.: Supabase/PostgreSQL) ou armazenamento equivalente; publicação em hospedagem gratuita, se disponível. Usar rotas de servidor para gravação/validação e exportação protegida. Segredos somente no servidor. Não é necessário criar painel administrativo: exportação pelo console privado do provedor ou script seguro basta. A equipe pode escolher outra stack equivalente.
+Modelo de dados mínimo
+Entidade
+Campos essenciais
+diagnostico
+id UUID, código de negócio, versão, aceite/data, respostas SeBIS, complementares, médias, IDs das recomendações, data de entrega
+satisfacao
+id, diagnóstico_id (único), cinco notas, comentário opcional, data
+registro restrito
+código, identificação mínima para frequência, data de participação e consentimento de imagem, em arquivo separado
+Requisitos não funcionais
+Mobile-first, contraste e rótulos legíveis, navegação por teclado, HTTPS, validação no servidor, acesso mínimo aos dados, mensagens de erro claras, teste em celular e desktop. Não disponibilizar endpoints de leitura pública. Custo incremental previsto zero, condicionado aos limites gratuitos.
+
+06 / Recursos, artefatos e privacidade
+Recursos e custo
+01_Computador/notebook; 02_Smartphone; 03_Internet; 04_Google Forms (contingência); 05_Google Sheets; 06_Google Docs; 07_Canva; 08_WhatsApp/e-mail; 09_Google Drive; 10_Ambiente de desenvolvimento; 11_Hospedagem web e armazenamento privado. Custo estimado: R$ 0,00, utilizando equipamentos existentes e planos gratuitos, sem deslocamento ou impressão.
+Inventário atualizado
+ID
+Artefato / autoria e entrega
+ART_01
+Questionário: SeBIS (Egelman e Peer, 2015), tradução/adaptação declarada; complemento próprio.
+ART_02
+Guia e recomendações/checklist: autoria própria fundamentada no CERT.br.
+ART_03
+Avaliação de satisfação integrada: autoria própria.
+ART_04
+Convite, apresentação da ação e instruções: autoria própria.
+ART_05
+Planilha/exportação e gráficos agregados: autoria própria.
+ART_06
+Aplicação web e código-fonte: desenvolvimento da equipe; link funcional e capturas anonimizadas.
+Reunir representações dos artefatos (questionários, guia, convite, planilha vazia, capturas da interface e referências) em um PDF de até 10 MB, conforme formulário. Não incluir respostas identificáveis. Este documento não substitui os artefatos executados.
+Privacidade e evidências
+Antes da coleta, informar finalidade acadêmica, voluntariedade, duração, uso dos dados, acesso restrito e contato da equipe. Confirmar exigências de TCLE e retenção com as orientadoras.
+Usar códigos A–E ou aleatórios; identificação exigida para frequência em arquivo separado e restrito. Não enviar identificação ou respostas individuais a terceiros.
+Fotos/filmagens de pessoas somente com TCLE prévio, conforme onboarding. Capturas da aplicação sem identificação e com dados de demonstração rotulados podem ilustrar o produto, não provar presença.
+Não coletar credenciais, códigos 2FA, documentos, dados de clientes ou prints de contas. Revisar comentários para evitar identificação; aplicar exclusão conforme orientação institucional.
+
+07 / Cronograma e contingência
+Prazo informado pelo estudante: 07/12/2026. O plano abaixo é uma proposta acelerada, não confirmação institucional. A meta de cinco negócios e a nova data devem ser alinhadas com as orientadoras. Recrutar em paralelo ao desenvolvimento.
+Data
+Atividade / marco
+C.H.*
+Responsável**
+30/11
+Confirmar escopo e prazo; convidar os cinco negócios.
+2h
+Todos / captação
+01/12
+Revisar escala e regras; implementar questionário e lógica.
+4h
+Dev + conteúdo
+02/12
+Implementar resultado, satisfação, persistência e exportação; publicar e testar.
+4h
+Dev + QA
+03–05/12
+Executar piloto com negócios; registrar participação e devolutiva; coletar avaliações.
+4h
+Captação + QA
+06/12
+Exportar dados, consolidar gráficos e produzir relatório.
+4h
+Dados + documentação
+07/12
+Revisar evidências, artefatos e realizar entrega.
+2h
+Todos
+Total
+
+20h
+
+* Estimativa da soma de atividades, não carga individual nem confirmação das 60h curriculares. ** Distribuir papéis entre 4–5 integrantes; nomes a preencher. Cronograma original de 14–28/11 permanece apenas como registro de planejamento anterior.
+Marcos e plano B
+Até 30/11: identificar cinco potenciais negócios e confirmar disponibilidade; solicitar confirmação acadêmica da data.
+Até 02/12: MVP utilizável, teste de ponta a ponta e exportação privada funcionando. Se o marco falhar, acionar Google Forms + Sheets + devolutiva individual via mensagem/PDF + formulário de satisfação.
+Até 05/12: objetivo de cinco diagnósticos e devolutivas, idealmente com avaliações; registrar número efetivo e não fabricar respostas. Confirmar apresentação originalmente marcada para 05/12.
+06/12: congelar a coleta para análise e documentar quaisquer respostas pendentes. 07/12: entrega final com resultados reais, mesmo se abaixo da meta.
+Distribuição sugerida
+Dev (interface e servidor); conteúdo (escala, recomendações, guia); captação/privacidade (convites, frequência e consentimento); QA/dados (teste e análise); documentação (relatório e artefatos). Em equipe de quatro, combinar QA e documentação.
+
+08 / Avaliação e entrega final
+Indicadores e critérios de conclusão
+Indicador
+Meta / registro
+Negócios atendidos
+5 distintos, com diagnóstico válido e devolutiva; contar negócios e pessoas separadamente.
+Diagnósticos e devolutivas
+Número realizado / número convidado; registrar também quantos receberam recomendações.
+Satisfação
+Ideal: 5 respostas; média indicativa ≥ 4/5. Informar denominador, médias por item e proporção 4–5.
+Hábitos autorrelatados
+Médias SeBIS por dimensão/global, distribuição de respostas; complementos analisados separadamente.
+Intenção de adoção
+Quantidade de participantes que marcaram 4 ou 5 no item de intenção; não é prova de adoção.
+Entrega
+MVP publicado (ou contingência executada), registros de presença, artefatos e relatório final.
+Evidências e lista de frequência
+Estudantes: nome, data, atividade, carga efetivamente realizada e responsável. Participantes externos: identificação mínima conforme modelo aceito pelas orientadoras, código, data e confirmação de participação; manter arquivo restrito. Evidências: link, versão, capturas anonimizadas, logs/registro de conclusão, comprovantes de devolutiva e, quando autorizado previamente por TCLE, fotos/filmagens. Nenhuma imagem de pessoa é obrigatoriamente presumida.
+Estrutura do relatório final
+1. Identificação e objetivos; 2. metodologia e instrumentos; 3. execução efetiva e cronograma realizado; 4. público atendido e artefatos; 5. resultados e avaliação de satisfação; 6. evidências e frequência (anexos restritos conforme orientação); 7. limitações, dificuldades e desafios; 8. lições aprendidas; 9. conclusão e referências.
+Limitações e interpretação
+Amostra de conveniência de aproximadamente cinco negócios, autorrelato, tradução/adaptação sem validação brasileira confirmada, janela curta e ausência de auditoria técnica. Apresentar contagens junto às porcentagens (ex.: 3/5 = 60%, apenas se observado). Não generalizar nem atribuir redução de golpes ou mudança comportamental à ação sem medição adequada. Descrever dificuldades e aprendizados efetivamente vividos, não previstos como fatos.
+
+09 / Checklist técnico e referências
+Antes de publicar
+Confirmar equipe, prazo, público, consentimento e regras de frequência com orientadoras.
+Conferir os 16 itens e inversões no artigo original, revisar tradução e configurar versão.
+Testar: respostas extremas, inversões, respostas incompletas, regras complementares, duplicidade, falha de rede e recusa de participação.
+Testar experiência em celular e desktop; garantir que o resultado não seja exposto por URL previsível nem por endpoint público.
+Testar exportação privada e confirmar que dados fictícios foram excluídos ou marcados antes do piloto.
+Antes de entregar
+Conferir quantidade real de negócios, diagnósticos, devolutivas e avaliações; registrar eventuais desistências.
+Exportar dados agregados e preparar gráficos com numeradores e denominadores; guardar evidências com privacidade.
+Consolidar frequência de estudantes e externos, artefatos e relatório; incluir limitações e aprendizados reais.
+Revisar relatório e confirmar instruções de submissão/apresentação; não declarar resultados que não foram medidos.
+Referências
+UFPB. Resolução CONSEPE nº 02/2022, de 19 de abril de 2022. Política de creditação da extensão universitária. Arts. 2º, 3º e 11.
+UFPB. UCE – Projeto Integrado I (2026.2): Encontro 1 – Onboarding. Material de orientação da disciplina, especialmente pp. 5–6, 12, 14, 16, 18 e 30.
+EGELMAN, S.; PEER, E. Scaling the Security Wall: Developing a Security Behavior Intentions Scale (SeBIS). Proceedings of CHI 2015, p. 2873–2882. DOI: https://doi.org/10.1145/2702123.2702249.
+CERT.br. Cartilha de Segurança para Internet: fascículos. https://cartilha.cert.br/fasciculos/ (consulta em 30/11/2026).
+Nota para o desenvolvimento: implementar primeiro o fluxo completo, com persistência e avaliação, depois aprimorar a apresentação visual. Pontuação, regras e requisitos técnicos são propostas de implementação desta versão, não resultados acadêmicos nem instrumentos adicionais validados.
