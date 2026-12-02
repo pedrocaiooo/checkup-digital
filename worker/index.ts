@@ -12,7 +12,9 @@ interface Env {
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const dataIso = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/;
 const LIMITE_CORPO_BYTES = 64 * 1024;
-const TOLERANCIA_ACEITE_MS = 5 * 60 * 1000;
+// Aceite vem do relógio do aparelho; celulares com hora errada não podem travar o envio.
+// 48h tolera fuso/relógio desajustado e ainda barra datas absurdas.
+const TOLERANCIA_ACEITE_MS = 48 * 60 * 60 * 1000;
 
 function json(dados: object, status = 200) {
   return Response.json(dados, { status, headers: { 'Cache-Control': 'no-store' } });
