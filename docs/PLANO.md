@@ -7,7 +7,7 @@ Marco: MVP publicado e testado ponta a ponta até **02/12/2026**. Coleta 03–05
 - **Hospedagem e banco:** Cloudflare Workers (static assets + API) + **Cloudflare D1** (SQLite gerenciado). Plano gratuito, conta já logada no wrangler. Sem Vercel/Supabase/Neon.
 - **Stack:** Vite + React + TypeScript (SPA mobile-first) + Worker TS em `/api/*`. Vitest para lógica. Sem framework de UI pesado; CSS próprio.
 - **Códigos pseudônimos:** gerados pela equipe (ex.: `CD-7K2Q`), embutidos no link (`?c=CD-7K2Q`); campo manual como alternativa. Apenas códigos cadastrados na tabela `codigos` são aceitos. Existe um código de teste marcado `is_teste=1` — **dados de teste nunca contam como resultado real**.
-- **Contato no aviso:** placeholder `[CONTATO DA EQUIPE]` em `src/config/site.ts`, a preencher antes do piloto.
+- **Contato no aviso:** pedrocaioalonso.pc@gmail.com (src/config/site.ts).
 - **Repositório:** GitHub privado (conta pedrocaiooo), commits frequentes.
 
 ## Arquitetura

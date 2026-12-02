@@ -113,4 +113,4 @@ Material educativo de autoria da equipe do Check-up Digital (UFPB), baseado na C
 - EGELMAN, S.; PEER, E. Scaling the Security Wall: Developing a Security Behavior Intentions Scale (SeBIS). *Proceedings of CHI 2015*, p. 2873–2882. DOI: <https://doi.org/10.1145/2702123.2702249>. (Questionário usado em tradução/adaptação própria, sem validação brasileira.)
 - SAWAYA, Y. et al. Self-Confidence Trumps Knowledge: A Cross-Cultural Study of Security Behavior. *Proceedings of CHI 2017*. DOI: <https://doi.org/10.1145/3025453.3025926>. (Usado para conferir os itens invertidos da SeBIS.)
 
-Contato da equipe: [CONTATO DA EQUIPE]
+Contato da equipe: pedrocaioalonso.pc@gmail.com

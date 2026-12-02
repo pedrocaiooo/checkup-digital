@@ -1,6 +1,5 @@
 // Textos do site (início, aviso de participação, resultado, guia).
 // Dono: Pena (conteúdo). Linguagem simples, para quem não é da área de tecnologia.
-// ANTES DO PILOTO: substituir [CONTATO DA EQUIPE] pelo contato real da equipe.
 
 import type { Dimensao } from '../lib/types';
 
@@ -8,7 +7,7 @@ export const SITE = {
   nome: 'Check-up Digital',
   subtitulo: 'Segurança digital para pequenos negócios',
   instituicao: 'Projeto de extensão — Ciência da Computação, UFPB',
-  contato: '[CONTATO DA EQUIPE]',
+  contato: 'pedrocaioalonso.pc@gmail.com',
   duracaoEstimada: 'cerca de 10 minutos',
 };
 
@@ -70,7 +69,7 @@ export const AVISO_PARTICIPACAO = {
     },
     {
       titulo: 'Contato',
-      texto: 'Dúvidas ou pedido de exclusão dos seus dados: [CONTATO DA EQUIPE].',
+      texto: 'Dúvidas ou pedido de exclusão dos seus dados: pedrocaioalonso.pc@gmail.com.',
     },
   ],
   confirmacao: 'Li as informações acima e aceito participar voluntariamente.',
