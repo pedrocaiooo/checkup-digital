@@ -5,3 +5,4 @@ dist/
 .env*
 exports/
 *.csv
+.maestri/
