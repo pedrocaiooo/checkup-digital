@@ -1,8 +1,11 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+// Fontes self-hosted (sem requisição externa). A fundação vem antes do App para que o CSS das telas a sobrescreva.
+import '@fontsource-variable/bricolage-grotesque/opsz.css';
+import '@fontsource-variable/instrument-sans';
+import './style.css';
 import { App } from './App';
 import { carregarParticipacao, guardarParticipacao } from './lib/participacao';
-import './style.css';
 
 const url = new URL(window.location.href);
 const codigo = url.searchParams.get('c');
