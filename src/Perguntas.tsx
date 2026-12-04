@@ -1,33 +1,99 @@
-import type { FormEvent } from 'react';
+import type { CSSProperties, FormEvent } from 'react';
 import { BLOCOS_SEBIS, INSTRUCAO_SEBIS, ITENS_SEBIS, OPCOES_LIKERT, PERGUNTAS_COMPLEMENTARES } from './config/questionario';
 import { AJUDA_COMENTARIO, COMENTARIO_MAX, INSTRUCAO_SATISFACAO, ITENS_SATISFACAO, OPCOES_SATISFACAO, PERGUNTA_COMENTARIO } from './config/satisfacao';
-import { opcoesComplementares } from './lib/respostas';
+import { ehNota, opcoesComplementares } from './lib/respostas';
 import type { RespostaLikert, RespostasDiagnostico, SatisfacaoPayload } from './lib/types';
+import './styles/perguntas.css';
+
+const LINHA_PULSO = 'M0 16H24L29 12L34 20L41 3L49 28L56 16H94L99 12L104 20L111 3L119 28L126 16H164L169 12L174 20L181 3L189 28L196 16H234L239 12L244 20L251 3L259 28L266 16H304L309 12L314 20L321 3L329 28L336 16H360';
+
+function Check() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 16 16" fill="none">
+      <path d="m3.5 8 3 3 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function Progresso({ respondidas, total, bloco, completos }: {
+  respondidas: number;
+  total: number;
+  bloco: number;
+  completos: readonly boolean[];
+}) {
+  return (
+    <div className="perguntas__progresso">
+      <div className="perguntas__resumo">
+        <span>Bloco {bloco + 1} de {completos.length}</span>
+        <span><strong>{respondidas} de {total}</strong> respondidas</span>
+      </div>
+      <progress className="perguntas__oculto" aria-label="Perguntas respondidas" value={respondidas} max={total} />
+      <svg className="perguntas__pulso" viewBox="0 0 360 32" preserveAspectRatio="none" aria-hidden="true">
+        <path d={LINHA_PULSO} />
+        <path className="perguntas__pulso-preenchido" d={LINHA_PULSO} pathLength="100"
+          style={{ strokeDasharray: `${100 * respondidas / total} 100` }} />
+      </svg>
+      <ol className="perguntas__blocos" role="list" aria-label="Progresso por bloco">
+        {completos.map((completo, indice) => (
+          <li key={indice} aria-current={indice === bloco ? 'step' : undefined} data-completo={completo}>
+            {completo && <Check />}
+            <span className="perguntas__oculto">Bloco {indice + 1}{completo ? ', concluído' : ', pendente'}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+function rolarParaProxima(campo: HTMLInputElement) {
+  if (!campo.form || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const cartoes = [...campo.form.querySelectorAll('[data-pergunta]')];
+  const indice = cartoes.findIndex((cartao) => cartao.contains(campo));
+  const ordem = [...cartoes.slice(indice + 1), ...cartoes.slice(0, indice)];
+  const proxima = ordem.find((cartao) => !cartao.querySelector('input:checked'));
+  proxima?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
 
 interface OpcoesProps<T extends string | number> {
   nome: string;
   pergunta: string;
   ajuda?: string;
+  indice: number;
+  escala?: boolean;
   opcoes: readonly { valor: T; rotulo: string }[];
   valor?: T;
   escolher: (valor: T) => void;
 }
 
-function Opcoes<T extends string | number>({ nome, pergunta, ajuda, opcoes, valor, escolher }: OpcoesProps<T>) {
+function Opcoes<T extends string | number>({ nome, pergunta, ajuda, indice, escala, opcoes, valor, escolher }: OpcoesProps<T>) {
+  const respondida = opcoes.some((opcao) => opcao.valor === valor);
+
   return (
-    <fieldset className="pergunta" aria-describedby={ajuda ? `${nome}-ajuda` : undefined}>
-      <legend>{pergunta}</legend>
-      {ajuda && <p id={`${nome}-ajuda`}>{ajuda}</p>}
-      <div className="opcoes">
-        {opcoes.map((opcao) => (
-          <label key={opcao.valor}>
-            <input type="radio" name={nome} value={opcao.valor} required
-              checked={valor === opcao.valor} onChange={() => escolher(opcao.valor)} />
-            {opcao.rotulo}
-          </label>
-        ))}
-      </div>
-    </fieldset>
+    <div className="cartao entrar perguntas__cartao" data-pergunta data-respondida={respondida}
+      style={{ '--i': indice } as CSSProperties}>
+      <fieldset className="perguntas__campo" aria-describedby={ajuda ? `${nome}-ajuda` : undefined}>
+        <legend>
+          <span className="perguntas__enunciado">
+            {pergunta}
+            <span className="perguntas__check"><Check /></span>
+          </span>
+        </legend>
+        {ajuda && <p className="perguntas__ajuda" id={`${nome}-ajuda`}>{ajuda}</p>}
+        <div className={escala ? 'perguntas__opcoes perguntas__opcoes--escala' : 'perguntas__opcoes'}>
+          {opcoes.map((opcao) => (
+            <label className="perguntas__opcao" key={opcao.valor}>
+              <input className="perguntas__radio perguntas__oculto" type="radio" name={nome} value={opcao.valor}
+                required checked={valor === opcao.valor} onChange={(evento) => {
+                  escolher(opcao.valor);
+                  if (!respondida) rolarParaProxima(evento.currentTarget);
+                }} />
+              <span className="perguntas__pilula">{opcao.rotulo}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    </div>
   );
 }
 
@@ -46,7 +112,10 @@ interface QuestionarioProps {
 export function Questionario({ bloco, respostas, alterar, voltar, avancar }: QuestionarioProps) {
   const atual = BLOCOS_SEBIS[bloco];
   const total = ITENS_SEBIS.length + PERGUNTAS_COMPLEMENTARES.length;
-  const respondidas = Object.keys(respostas.sebis).length + Object.keys(respostas.complementares).length;
+  const respondidas = ITENS_SEBIS.filter(({ id }) => ehNota(respostas.sebis[id])).length
+    + PERGUNTAS_COMPLEMENTARES.filter(({ id }) => respostas.complementares[id] !== undefined).length;
+  const completos = BLOCOS_SEBIS.map(({ itens }) => itens.every((id) => ehNota(respostas.sebis[id])));
+  completos.push(PERGUNTAS_COMPLEMENTARES.every(({ id }) => respostas.complementares[id] !== undefined));
   const itens = atual?.itens.map((id) => ITENS_SEBIS.find((item) => item.id === id)!);
 
   function enviar(evento: FormEvent<HTMLFormElement>) {
@@ -55,19 +124,16 @@ export function Questionario({ bloco, respostas, alterar, voltar, avancar }: Que
   }
 
   return (
-    <form onSubmit={enviar}>
-      <div className="progresso">
-        <label htmlFor="progresso">Bloco {bloco + 1} de {BLOCOS_SEBIS.length + 1} · {respondidas} de {total} respondidas</label>
-        <progress id="progresso" value={respondidas} max={total} />
-      </div>
+    <form className="perguntas" onSubmit={enviar}>
+      <Progresso respondidas={respondidas} total={total} bloco={bloco} completos={completos} />
       {atual?.descricao && <p>{atual.descricao}</p>}
       {bloco === 0 && <p>{INSTRUCAO_SEBIS}</p>}
-      {itens ? itens.map((item) => (
-        <Opcoes<RespostaLikert> key={item.id} nome={item.id} pergunta={item.texto}
+      {itens ? itens.map((item, indice) => (
+        <Opcoes<RespostaLikert> key={item.id} nome={item.id} pergunta={item.texto} indice={indice} escala
           opcoes={OPCOES_LIKERT} valor={respostas.sebis[item.id]}
           escolher={(valor) => alterar({ ...respostas, sebis: { ...respostas.sebis, [item.id]: valor } })} />
-      )) : PERGUNTAS_COMPLEMENTARES.map((pergunta) => (
-        <Opcoes key={pergunta.id} nome={pergunta.id} pergunta={pergunta.texto} ajuda={pergunta.ajuda}
+      )) : PERGUNTAS_COMPLEMENTARES.map((pergunta, indice) => (
+        <Opcoes key={pergunta.id} nome={pergunta.id} pergunta={pergunta.texto} ajuda={pergunta.ajuda} indice={indice}
           opcoes={opcoesComplementares(pergunta)} valor={respostas.complementares[pergunta.id]}
           escolher={(valor) => alterar({ ...respostas, complementares: { ...respostas.complementares, [pergunta.id]: valor } })} />
       ))}
@@ -95,18 +161,24 @@ export function Satisfacao({ notas, comentario, alterarNotas, alterarComentario,
   }
 
   return (
-    <form onSubmit={enviarFormulario}>
+    <form className="perguntas" onSubmit={enviarFormulario}>
+      <Progresso respondidas={notas.filter(ehNota).length} total={ITENS_SATISFACAO.length}
+        bloco={0} completos={[notas.every(ehNota)]} />
       <p>{INSTRUCAO_SATISFACAO}</p>
       {ITENS_SATISFACAO.map((item, indice) => (
-        <Opcoes key={item.id} nome={item.id} pergunta={item.texto} opcoes={OPCOES_SATISFACAO}
+        <Opcoes key={item.id} nome={item.id} pergunta={item.texto} indice={indice} escala opcoes={OPCOES_SATISFACAO}
           valor={notas[indice]} escolher={(valor) => {
             const novas: SatisfacaoPayload['notas'] = [...notas];
             novas[indice] = valor;
             alterarNotas(novas);
           }} />
       ))}
-      <div className="campo">
-        <label htmlFor="comentario">{PERGUNTA_COMENTARIO}</label>
+      <div className="campo cartao entrar perguntas__cartao" data-respondida={comentario.trim().length > 0}
+        style={{ '--i': ITENS_SATISFACAO.length } as CSSProperties}>
+        <label className="perguntas__enunciado" htmlFor="comentario">
+          {PERGUNTA_COMENTARIO}
+          <span className="perguntas__check"><Check /></span>
+        </label>
         <textarea id="comentario" maxLength={COMENTARIO_MAX} rows={4} value={comentario}
           aria-describedby="comentario-ajuda" onChange={(evento) => alterarComentario(evento.currentTarget.value)} />
         <small id="comentario-ajuda">Até {COMENTARIO_MAX} caracteres. {AJUDA_COMENTARIO}</small>
