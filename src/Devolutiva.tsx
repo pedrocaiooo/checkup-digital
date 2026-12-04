@@ -5,6 +5,7 @@ import { AVISO_CHECKLIST, AVISO_RESULTADO, GUIA, MENSAGEM_SEM_ALERTAS, TEXTOS_DI
 import { gerarRecomendacoes } from './lib/recommend';
 import { calcularPontuacao, paraEscala100 } from './lib/scoring';
 import type { Dimensao, Recomendacao, RespostasDiagnostico } from './lib/types';
+import { Icone } from './components/Icone';
 import './styles/devolutiva.css';
 
 const dimensoes = Object.keys(NOMES_DIMENSAO) as Dimensao[];
@@ -38,24 +39,6 @@ function useContagem(alvo: number, duracao = 1100): number {
   return valor;
 }
 
-function IconeCheck() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="2.5"
-        strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-function IconeSubir() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <path d="M4 17l5.5-5.5 3.5 3.5L20 8M14.5 8H20v5.5" fill="none" stroke="currentColor" strokeWidth="2.2"
-        strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
 /** Anel de "sinal vital": o número real fica no DOM (sr-only); a contagem animada é só visual. */
 function AnelSinal({ pontos }: { pontos: number }) {
   const exibido = useContagem(pontos);
@@ -64,7 +47,7 @@ function AnelSinal({ pontos }: { pontos: number }) {
       <svg className="anel-svg" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
         <circle className="anel-trilho" cx="60" cy="60" r="52" pathLength={100} />
         <circle className="anel-valor" cx="60" cy="60" r="52" pathLength={100} />
-        <polyline className="anel-pulso" pathLength={100} points="36,84 47,84 51,78 55,90 59,74 63,84 84,84" />
+        <polyline className="anel-pulso" pathLength={100} points="38,92 48,92 52,86 56,98 60,83 64,92 82,92" />
       </svg>
       <div className="anel-numero">
         <strong aria-hidden="true">{exibido}</strong>
@@ -83,41 +66,45 @@ export function Resultado({ respostas, avancar }: { respostas: RespostasDiagnost
 
   return (
     <div className="devolutiva">
-      <section className="placar-vital entrar" aria-labelledby="placar-rotulo">
-        <AnelSinal pontos={geral} />
-        <div className="placar-texto">
-          <h2 id="placar-rotulo">Pontuação geral</h2>
-          <p>{AVISO_RESULTADO}</p>
-        </div>
-      </section>
+      <div className="resultado-topo">
+        <section className="placar-vital escuro entrar" aria-labelledby="placar-rotulo">
+          <AnelSinal pontos={geral} />
+          <div className="placar-texto">
+            <h2 id="placar-rotulo">Pontuação geral</h2>
+            <p>{AVISO_RESULTADO}</p>
+          </div>
+        </section>
 
-      <h2>Pontuação por dimensão</h2>
-      <div className="dimensoes-grade">
-        {dimensoes.map((dimensao, i) => {
-          const pontos = Math.round(paraEscala100(mediasDimensao[dimensao]));
-          return (
-            <section className="dimensao-cartao entrar" key={dimensao} style={vars({ '--i': i })}>
-              <div className="dimensao-topo">
-                <h3>{NOMES_DIMENSAO[dimensao]}</h3>
-                <strong className="dimensao-pontos">{pontos}<span className="escala"> de 100 pontos</span></strong>
-              </div>
-              <div className="barra" aria-hidden="true">
-                <span style={vars({ '--valor': pontos, '--i': i })} />
-              </div>
-              <p>{TEXTOS_DIMENSAO[dimensao].explicacao}</p>
-            </section>
-          );
-        })}
+        <div className="resultado-dimensoes">
+          <h2>Pontuação por dimensão</h2>
+          <div className="dimensoes-grade">
+            {dimensoes.map((dimensao, i) => {
+              const pontos = Math.round(paraEscala100(mediasDimensao[dimensao]));
+              return (
+                <section className="cartao dimensao-cartao entrar" key={dimensao} style={vars({ '--i': i + 1 })}>
+                  <div className="dimensao-topo">
+                    <h3>{NOMES_DIMENSAO[dimensao]}</h3>
+                    <strong className="dimensao-pontos">{pontos}<span className="escala"> de 100 pontos</span></strong>
+                  </div>
+                  <div className="barra" aria-hidden="true">
+                    <span style={vars({ '--valor': pontos, '--i': i })} />
+                  </div>
+                  <p>{TEXTOS_DIMENSAO[dimensao].explicacao}</p>
+                </section>
+              );
+            })}
+          </div>
+        </div>
       </div>
 
       <div className="fortes-melhorar">
         <section className="coluna coluna-forte">
-          <h2><span className="coluna-icone" aria-hidden="true"><IconeCheck /></span>Pontos fortes</h2>
+          <h2><span className="coluna-icone"><Icone nome="escudo-check" /></span>Pontos fortes</h2>
           {fortes.length > 0 ? (
             <ul className="lista-icones">
               {fortes.map((dimensao, i) => (
-                <li key={dimensao} className="entrar" style={vars({ '--i': i })}>
-                  <span className="marcador" aria-hidden="true"><IconeCheck /></span>
+                <li key={dimensao} className="entrar" style={vars({ '--i': i + 5 })}>
+                  <span className="marcador"><Icone nome="check" /></span>
                   <span>{TEXTOS_DIMENSAO[dimensao].forte}</span>
                 </li>
               ))}
@@ -125,12 +112,12 @@ export function Resultado({ respostas, avancar }: { respostas: RespostasDiagnost
           ) : <p>Confira no plano de ação as práticas que você pode desenvolver.</p>}
         </section>
         <section className="coluna coluna-melhorar">
-          <h2><span className="coluna-icone" aria-hidden="true"><IconeSubir /></span>Hábitos a melhorar</h2>
+          <h2><span className="coluna-icone"><Icone nome="alvo" /></span>Hábitos a melhorar</h2>
           {melhorar.length > 0 ? (
             <ul className="lista-icones">
               {melhorar.map((dimensao, i) => (
-                <li key={dimensao} className="entrar" style={vars({ '--i': i })}>
-                  <span className="marcador" aria-hidden="true"><IconeSubir /></span>
+                <li key={dimensao} className="entrar" style={vars({ '--i': i + 5 })}>
+                  <span className="marcador"><Icone nome="seta-direita" /></span>
                   <span>{TEXTOS_DIMENSAO[dimensao].melhorar}</span>
                 </li>
               ))}
@@ -138,7 +125,7 @@ export function Resultado({ respostas, avancar }: { respostas: RespostasDiagnost
           ) : <p>Continue praticando esses hábitos e confira as orientações do plano de ação.</p>}
         </section>
       </div>
-      <div className="botoes"><button onClick={avancar}>Ver meu plano de ação</button></div>
+      <div className="botoes"><button onClick={avancar}>Ver meu plano de ação<Icone nome="seta-direita" /></button></div>
     </div>
   );
 }
@@ -183,7 +170,7 @@ export function Plano({ id, respostas, encerrado, avancar, voltar }: {
           const acao = ACOES_POR_ID[acaoId];
           const feita = marcacoes.includes(acao.id);
           return (
-            <li className={`acao-cartao entrar${feita ? ' concluida' : ''}`} key={acao.id} style={vars({ '--i': i })}>
+            <li className={`cartao acao-cartao entrar${feita ? ' concluida' : ''}`} key={acao.id} style={vars({ '--i': i })}>
               <span className="acao-numero" aria-hidden="true">{String(inicio + i + 1).padStart(2, '0')}</span>
               <div className="acao-corpo">
                 <span className={`selo selo-prioridade selo-${prioridade}`}>{ROTULOS_PRIORIDADE[prioridade]}</span>
@@ -209,26 +196,34 @@ export function Plano({ id, respostas, encerrado, avancar, voltar }: {
 
   return (
     <div className="devolutiva plano">
-      {semAlertas ? <p>{MENSAGEM_SEM_ALERTAS}</p> : (
-        <>
-          <p>{AVISO_CHECKLIST}</p>
-          <div className="progresso-acoes">
-            <p aria-live="polite" aria-atomic="true">
-              <strong>{concluidas} de {total}</strong> {total === 1 ? 'ação concluída' : 'ações concluídas'}
-            </p>
-            <div className="barra barra-progresso" aria-hidden="true">
-              <span style={vars({ '--valor': total ? (concluidas / total) * 100 : 0 })} />
+      {semAlertas ? <p className="cartao plano-sem-alertas">{MENSAGEM_SEM_ALERTAS}</p> : (
+        <div className="plano-layout">
+          <div className="plano-lateral">
+            <p>{AVISO_CHECKLIST}</p>
+            <div className="cartao progresso-acoes">
+              <p aria-live="polite" aria-atomic="true">
+                <strong>{concluidas} de {total}</strong> {total === 1 ? 'ação concluída' : 'ações concluídas'}
+              </p>
+              <div className="barra barra-progresso" aria-hidden="true">
+                <span style={vars({ '--valor': total ? (concluidas / total) * 100 : 0 })} />
+              </div>
             </div>
           </div>
-          <h2>Ações prioritárias</h2>
-          {renderizarLista(destaque, 0, true)}
-          {checklist.length > 0 && <><h2>Outras ações do checklist</h2>{renderizarLista(checklist, destaque.length, false)}</>}
-        </>
+          <div className="plano-acoes">
+            <h2>Ações prioritárias</h2>
+            {renderizarLista(destaque, 0, true)}
+            {checklist.length > 0 && <><h2>Outras ações do checklist</h2>{renderizarLista(checklist, destaque.length, false)}</>}
+          </div>
+        </div>
       )}
-      <p><a href="/guia" target="_blank" rel="noopener noreferrer">Abrir guia de boas práticas (nova aba)</a></p>
+      <p className="plano-guia">
+        <a href="/guia" target="_blank" rel="noopener noreferrer">
+          <Icone nome="livro" />Abrir guia de boas práticas (nova aba)<Icone nome="externo" tamanho="1em" />
+        </a>
+      </p>
       <div className="botoes">
-        <button onClick={avancar}>{encerrado ? 'Voltar ao encerramento' : 'Continuar para a avaliação'}</button>
-        <button className="secundario" onClick={voltar}>Voltar ao resultado</button>
+        <button onClick={avancar}>{encerrado ? 'Voltar ao encerramento' : 'Continuar para a avaliação'}<Icone nome="seta-direita" /></button>
+        <button className="secundario" onClick={voltar}><Icone nome="seta-esquerda" />Voltar ao resultado</button>
       </div>
     </div>
   );
@@ -239,25 +234,25 @@ export function Guia() {
     <div className="devolutiva guia">
       <p className="guia-intro">{GUIA.introducao}</p>
       <div className="guia-layout">
-        <nav className="guia-sumario" aria-label="Seções do guia">
+        <nav className="cartao guia-sumario" aria-label="Seções do guia">
           <ul>{GUIA.secoes.map(({ id, titulo }) => <li key={id}><a href={`#${id}`}>{titulo}</a></li>)}</ul>
         </nav>
         <div className="guia-secoes">
           {GUIA.secoes.map(({ id, titulo, paragrafos, passos, fonte }) => (
-            <section id={id} key={id} className="guia-secao">
+            <section id={id} key={id} className="cartao guia-secao">
               <h2>{titulo}</h2>
               {paragrafos.map((paragrafo, indice) => <p key={indice}>{paragrafo}</p>)}
               {passos && (
                 <ul className="lista-icones">
                   {passos.map((passo, indice) => (
-                    <li key={indice}><span className="marcador" aria-hidden="true"><IconeCheck /></span><span>{passo}</span></li>
+                    <li key={indice}><span className="marcador"><Icone nome="check" /></span><span>{passo}</span></li>
                   ))}
                 </ul>
               )}
               {fonte && <p className="acao-fonte"><a href={fonte.url}>{fonte.nome}</a></p>}
             </section>
           ))}
-          <p>{GUIA.aviso}</p>
+          <p className="guia-aviso">{GUIA.aviso}</p>
         </div>
       </div>
     </div>
