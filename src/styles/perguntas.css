@@ -1,10 +1,12 @@
 .perguntas {
   container-type: inline-size;
+  --perguntas-topo: calc(var(--topo-altura) + .75rem);
+  --perguntas-margem-rolagem: calc(var(--perguntas-topo) + 7rem);
 }
 
 .perguntas__progresso {
   position: sticky;
-  top: 5rem;
+  top: var(--perguntas-topo);
   z-index: 2;
   display: grid;
   gap: .25rem;
@@ -50,7 +52,10 @@
 .perguntas__pulso-preenchido {
   stroke: var(--menta);
   stroke-width: 2;
-  transition: stroke-dasharray var(--t-medio) var(--ease-saida);
+}
+
+.perguntas__pulso-recorte {
+  transition: width var(--t-medio) var(--ease-saida);
 }
 
 .perguntas__blocos {
@@ -84,19 +89,8 @@
   border-color: var(--menta);
 }
 
-.perguntas__blocos svg {
-  inline-size: .7rem;
-}
-
 .perguntas .perguntas__cartao {
-  min-inline-size: 0;
-  margin-block: .85rem;
-  padding: clamp(.85rem, 3vw, 1.25rem);
-  scroll-margin-block-start: 12rem;
-  border: 1px solid var(--borda);
-  border-radius: var(--raio);
-  background: var(--cartao);
-  box-shadow: var(--sombra-1);
+  margin-block: 1rem;
 }
 
 .perguntas__campo {
@@ -135,10 +129,6 @@
   color: var(--verde);
 }
 
-.perguntas__check svg {
-  inline-size: 1rem;
-}
-
 .perguntas__cartao[data-respondida="true"] .perguntas__check {
   visibility: visible;
 }
@@ -168,24 +158,17 @@
   cursor: pointer;
 }
 
-.perguntas .perguntas__oculto {
-  position: absolute;
+.perguntas__radio.sr-only {
   inline-size: 1px;
   block-size: 1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-.perguntas__radio {
   inset-block-start: 50%;
   inset-inline-start: 50%;
 }
 
+.perguntas__cartao,
 .perguntas__radio,
 .perguntas__cartao textarea {
-  scroll-margin-block-start: 12rem;
+  scroll-margin-block-start: var(--perguntas-margem-rolagem);
 }
 
 .perguntas__pilula {
@@ -217,7 +200,7 @@
 }
 
 .perguntas__radio:focus-visible + .perguntas__pilula {
-  outline: 2px solid var(--tinta);
+  outline: 3px solid var(--foco);
   outline-offset: 2px;
 }
 
@@ -238,14 +221,12 @@
 }
 
 @media (max-height: 28rem) {
-  .perguntas__progresso {
-    position: static;
+  .perguntas {
+    --perguntas-margem-rolagem: var(--perguntas-topo);
   }
 
-  .perguntas .perguntas__cartao,
-  .perguntas__radio,
-  .perguntas__cartao textarea {
-    scroll-margin-block-start: 5rem;
+  .perguntas__progresso {
+    position: static;
   }
 }
 
@@ -255,7 +236,7 @@
     animation: none;
   }
 
-  .perguntas__pulso-preenchido {
+  .perguntas__pulso-recorte {
     transition: none;
   }
 }

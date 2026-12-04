@@ -1,4 +1,5 @@
-import type { CSSProperties, FormEvent } from 'react';
+import { useId, type CSSProperties, type FormEvent } from 'react';
+import { Icone } from './components/Icone';
 import { BLOCOS_SEBIS, INSTRUCAO_SEBIS, ITENS_SEBIS, OPCOES_LIKERT, PERGUNTAS_COMPLEMENTARES } from './config/questionario';
 import { AJUDA_COMENTARIO, COMENTARIO_MAX, INSTRUCAO_SATISFACAO, ITENS_SATISFACAO, OPCOES_SATISFACAO, PERGUNTA_COMENTARIO } from './config/satisfacao';
 import { ehNota, opcoesComplementares } from './lib/respostas';
@@ -7,37 +8,36 @@ import './styles/perguntas.css';
 
 const LINHA_PULSO = 'M0 16H24L29 12L34 20L41 3L49 28L56 16H94L99 12L104 20L111 3L119 28L126 16H164L169 12L174 20L181 3L189 28L196 16H234L239 12L244 20L251 3L259 28L266 16H304L309 12L314 20L321 3L329 28L336 16H360';
 
-function Check() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 16 16" fill="none">
-      <path d="m3.5 8 3 3 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
 function Progresso({ respondidas, total, bloco, completos }: {
   respondidas: number;
   total: number;
   bloco: number;
   completos: readonly boolean[];
 }) {
+  const recorte = useId();
+
   return (
-    <div className="perguntas__progresso">
+    <div className="perguntas__progresso escuro">
       <div className="perguntas__resumo">
         <span>Bloco {bloco + 1} de {completos.length}</span>
         <span><strong>{respondidas} de {total}</strong> respondidas</span>
       </div>
-      <progress className="perguntas__oculto" aria-label="Perguntas respondidas" value={respondidas} max={total} />
-      <svg className="perguntas__pulso" viewBox="0 0 360 32" preserveAspectRatio="none" aria-hidden="true">
+      <progress className="sr-only" aria-label="Perguntas respondidas" value={respondidas} max={total} />
+      <svg className="perguntas__pulso" viewBox="0 0 360 32" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <defs>
+          <clipPath id={recorte}>
+            <rect className="perguntas__pulso-recorte" height="32"
+              style={{ width: 360 * respondidas / total }} />
+          </clipPath>
+        </defs>
         <path d={LINHA_PULSO} />
-        <path className="perguntas__pulso-preenchido" d={LINHA_PULSO} pathLength="100"
-          style={{ strokeDasharray: `${100 * respondidas / total} 100` }} />
+        <path className="perguntas__pulso-preenchido" d={LINHA_PULSO} clipPath={`url(#${recorte})`} />
       </svg>
       <ol className="perguntas__blocos" role="list" aria-label="Progresso por bloco">
         {completos.map((completo, indice) => (
           <li key={indice} aria-current={indice === bloco ? 'step' : undefined} data-completo={completo}>
-            {completo && <Check />}
-            <span className="perguntas__oculto">Bloco {indice + 1}{completo ? ', concluído' : ', pendente'}</span>
+            {completo && <Icone nome="check" tamanho=".7rem" />}
+            <span className="sr-only">Bloco {indice + 1}{completo ? ', concluído' : ', pendente'}</span>
           </li>
         ))}
       </ol>
@@ -52,7 +52,21 @@ function rolarParaProxima(campo: HTMLInputElement) {
   const indice = cartoes.findIndex((cartao) => cartao.contains(campo));
   const ordem = [...cartoes.slice(indice + 1), ...cartoes.slice(0, indice)];
   const proxima = ordem.find((cartao) => !cartao.querySelector('input:checked'));
-  proxima?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (!proxima) return;
+
+  const pilula = campo.nextElementSibling;
+  if (campo.matches(':focus-visible') && pilula) {
+    // Mantém a opção focada visível enquanto aproxima a próxima pergunta.
+    const margem = parseFloat(getComputedStyle(proxima).scrollMarginBlockStart);
+    const distancia = proxima.getBoundingClientRect().top - margem;
+    const foco = pilula.getBoundingClientRect();
+    const limiteInferior = Math.min(0, foco.bottom + 8 - window.innerHeight);
+    const limiteSuperior = Math.max(0, foco.top - margem);
+    window.scrollBy({ top: Math.min(limiteSuperior, Math.max(limiteInferior, distancia)), behavior: 'smooth' });
+    return;
+  }
+
+  proxima.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 interface OpcoesProps<T extends string | number> {
@@ -76,14 +90,14 @@ function Opcoes<T extends string | number>({ nome, pergunta, ajuda, indice, esca
         <legend>
           <span className="perguntas__enunciado">
             {pergunta}
-            <span className="perguntas__check"><Check /></span>
+            <span className="perguntas__check"><Icone nome="check" tamanho="1rem" /></span>
           </span>
         </legend>
         {ajuda && <p className="perguntas__ajuda" id={`${nome}-ajuda`}>{ajuda}</p>}
         <div className={escala ? 'perguntas__opcoes perguntas__opcoes--escala' : 'perguntas__opcoes'}>
           {opcoes.map((opcao) => (
             <label className="perguntas__opcao" key={opcao.valor}>
-              <input className="perguntas__radio perguntas__oculto" type="radio" name={nome} value={opcao.valor}
+              <input className="perguntas__radio sr-only" type="radio" name={nome} value={opcao.valor}
                 required checked={valor === opcao.valor} onChange={(evento) => {
                   escolher(opcao.valor);
                   if (!respondida) rolarParaProxima(evento.currentTarget);
@@ -138,8 +152,14 @@ export function Questionario({ bloco, respostas, alterar, voltar, avancar }: Que
           escolher={(valor) => alterar({ ...respostas, complementares: { ...respostas.complementares, [pergunta.id]: valor } })} />
       ))}
       <div className="botoes">
-        <button type="submit">{atual ? 'Próximo bloco' : 'Enviar e ver resultado'}</button>
-        <button className="secundario" type="button" onClick={voltar}>Voltar</button>
+        <button type="submit">
+          <span>{atual ? 'Próximo bloco' : 'Enviar e ver resultado'}</span>
+          <Icone nome="seta-direita" />
+        </button>
+        <button className="secundario" type="button" onClick={voltar}>
+          <Icone nome="seta-esquerda" />
+          <span>Voltar</span>
+        </button>
       </div>
     </form>
   );
@@ -177,14 +197,17 @@ export function Satisfacao({ notas, comentario, alterarNotas, alterarComentario,
         style={{ '--i': ITENS_SATISFACAO.length } as CSSProperties}>
         <label className="perguntas__enunciado" htmlFor="comentario">
           {PERGUNTA_COMENTARIO}
-          <span className="perguntas__check"><Check /></span>
+          <span className="perguntas__check"><Icone nome="check" tamanho="1rem" /></span>
         </label>
         <textarea id="comentario" maxLength={COMENTARIO_MAX} rows={4} value={comentario}
           aria-describedby="comentario-ajuda" onChange={(evento) => alterarComentario(evento.currentTarget.value)} />
         <small id="comentario-ajuda">Até {COMENTARIO_MAX} caracteres. {AJUDA_COMENTARIO}</small>
       </div>
       <div className="botoes">
-        <button type="submit">Enviar avaliação</button>
+        <button type="submit">
+          <span>Enviar avaliação</span>
+          <Icone nome="seta-direita" />
+        </button>
         <button className="secundario" type="button" onClick={pular}>Encerrar sem avaliar</button>
       </div>
     </form>
