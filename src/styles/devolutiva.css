@@ -223,6 +223,7 @@
 .selo-oportunidade { background: var(--ambar-suave); color: var(--ambar-texto); }
 
 .acao-fonte { font-size: .875rem; }
+.acao-fonte a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 
 /* Passos em linha do tempo */
 .passos { list-style: none; counter-reset: passo; padding: 0; margin: .75rem 0 1rem; }

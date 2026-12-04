@@ -177,14 +177,14 @@ export function Plano({ id, respostas, encerrado, avancar, voltar }: {
                 <h3>{acao.titulo}</h3>
                 <p>{acao.motivo}</p>
                 <ol className="passos">{acao.passos.map((passo, indice) => <li key={indice}>{passo}</li>)}</ol>
-                <p className="acao-fonte"><a href={acao.fonte.url}>{acao.fonte.nome}</a></p>
+                <p className="acao-fonte"><a href={acao.fonte.url} target="_blank" rel="noopener noreferrer">{acao.fonte.nome}<span className="sr-only"> (abre em nova aba)</span></a></p>
                 <label className="concluir">
                   <input type="checkbox" checked={feita}
                     onChange={(evento) => marcar(acao.id, evento.currentTarget.checked)} />
                   <span className="concluir-caixa" aria-hidden="true">
                     <svg viewBox="0 0 24 24" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" pathLength={1} /></svg>
                   </span>
-                  <span>Marcar como concluída<span className="sr-only">: {acao.titulo}</span></span>
+                  <span>Marcar como concluída<span className="sr-only"> — {acao.titulo}</span></span>
                 </label>
               </div>
             </li>
@@ -249,7 +249,7 @@ export function Guia() {
                   ))}
                 </ul>
               )}
-              {fonte && <p className="acao-fonte"><a href={fonte.url}>{fonte.nome}</a></p>}
+              {fonte && <p className="acao-fonte"><a href={fonte.url} target="_blank" rel="noopener noreferrer">{fonte.nome}<span className="sr-only"> (abre em nova aba)</span></a></p>}
             </section>
           ))}
           <p className="guia-aviso">{GUIA.aviso}</p>
