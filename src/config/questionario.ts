@@ -10,6 +10,10 @@
 // brasileira. Os enunciados invertidos foram mantidos invertidos, como no original
 // (não reescritos), para preservar a escala; o cálculo aplica 6 − resposta.
 //
+// v1.1.0 (06/12/2026): 05, 08 e 10 reescritos sem dupla negação ("Não troco…
+// a não ser…" respondido com "Nunca" confundia). O sentido e a direção
+// (invertido) foram mantidos: "Sempre" continua sendo o comportamento de risco.
+//
 // Conferência (01/12/2026): os 16 enunciados em inglês foram conferidos com a
 // reprodução do formulário em psytests.org e com o apêndice da Refined SeBIS
 // (Sawaya et al., CHI 2017, DOI 10.1145/3025453.3025926), que reescreve exatamente
@@ -19,7 +23,7 @@
 
 import type { Dimensao, ItemSebis, OpcaoComplementar, PerguntaComplementar, RespostaLikert } from '../lib/types';
 
-export const QUESTIONARIO_VERSAO = 'sebis-ptbr-1.0.0';
+export const QUESTIONARIO_VERSAO = 'sebis-ptbr-1.1.0';
 
 const REF = 'Egelman & Peer (2015), SeBIS, CHI 2015, DOI 10.1145/2702123.2702249 — tradução/adaptação PT-BR da equipe, sem validação brasileira';
 
@@ -75,7 +79,7 @@ export const ITENS_SEBIS: ItemSebis[] = [
   // Escolha de senhas (password generation)
   {
     id: 'sebis_05',
-    texto: 'Não troco minhas senhas, a não ser quando sou obrigado(a).',
+    texto: 'Só troco minhas senhas quando sou obrigado(a), por exemplo quando o site ou o sistema exige a troca.',
     textoOriginal: 'I do not change my passwords, unless I have to.',
     dimensao: 'senhas',
     invertido: true,
@@ -99,7 +103,7 @@ export const ITENS_SEBIS: ItemSebis[] = [
   },
   {
     id: 'sebis_08',
-    texto: 'Não coloco caracteres especiais (como @, # ou !) na senha quando o site não exige.',
+    texto: 'Só coloco caracteres especiais (como @, # ou !) na senha quando o site exige.',
     textoOriginal: "I do not include special characters in my password if it's not required.",
     dimensao: 'senhas',
     invertido: true,
@@ -116,7 +120,7 @@ export const ITENS_SEBIS: ItemSebis[] = [
   },
   {
     id: 'sebis_10',
-    texto: 'Reconheço em qual site estou pela aparência dele, e não olhando o endereço na barra do navegador.',
+    texto: 'Para saber em qual site estou, me guio pela aparência da página, sem conferir o endereço na barra do navegador.',
     textoOriginal: "I know what website I'm visiting based on its look and feel, rather than by looking at the URL bar.",
     dimensao: 'atencao',
     invertido: true,
