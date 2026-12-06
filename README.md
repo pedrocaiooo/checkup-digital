@@ -40,6 +40,8 @@ node scripts/export.mjs --incluir-teste  # inclui testes
 ```
 Gera `exports/diagnosticos-AAAA-MM-DD.csv` e `exports/satisfacao-AAAA-MM-DD.csv` (UTF-8 com BOM, abre direto no Excel; `exports/` e `*.csv` são ignorados pelo git). Colunas: médias por dimensão, resposta de cada item SeBIS, complementares e recomendações (separadas por `|`). Não há endpoint público de leitura.
 
+Para o relatório e os slides, `node scripts/resumo.mjs` lê o par de CSVs mais recente e gera `exports/resumo-AAAA-MM-DD.md`, com textos dos itens, rótulos das respostas, médias do grupo, satisfação, práticas complementares, recomendações e uma ficha por participante.
+
 ## Limpar dados de teste
 Conferir antes:
 ```bash
