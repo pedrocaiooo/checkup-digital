@@ -73,9 +73,9 @@ describe('gerarRecomendacoes', () => {
     expect(r.destaque[0]).toEqual({ acaoId: 'acao_senhas_fortes_unicas', prioridade: 'alta', origem: ['sebis_05', 'sebis_06', 'sebis_08'] });
   });
 
-  it('item invertido: responder "sempre" em "abro links sem verificar" gera alerta alto', () => {
+  it('responder "nunca" em "confiro o link antes de abrir" gera alerta alto', () => {
     const sebis = comEscore(5);
-    sebis.sebis_09 = 5; // resposta bruta "sempre" num item invertido → escore 1
+    sebis.sebis_09 = 1;
     const r = gerarRecomendacoes(diag(sebis, compTudo('sim')));
     expect(r.destaque).toEqual([{ acaoId: 'acao_links_mensagens', prioridade: 'alta', origem: ['sebis_09'] }]);
   });

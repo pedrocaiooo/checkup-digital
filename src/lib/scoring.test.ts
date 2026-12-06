@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ITENS_SEBIS, PERGUNTAS_COMPLEMENTARES } from '../config/questionario';
-import { calcularPontuacao, paraEscala100, validarCompletude, validarSebis } from './scoring';
+import { calcularPontuacao, escoreCorrigido, paraEscala100, validarCompletude, validarSebis } from './scoring';
 import type { RespostaLikert } from './types';
 
 const todas = (v: RespostaLikert) => Object.fromEntries(ITENS_SEBIS.map((i) => [i.id, v])) as Record<string, RespostaLikert>;
@@ -9,14 +9,12 @@ const comEscore = (e: RespostaLikert) =>
   Object.fromEntries(ITENS_SEBIS.map((i) => [i.id, (i.invertido ? 6 - e : e) as RespostaLikert]));
 
 describe('configuração SeBIS', () => {
-  it('tem 16 itens únicos em 4 dimensões (4/4/5/3) e 6 invertidos', () => {
+  it('tem 16 itens únicos em 4 dimensões (4/4/5/3), todos em forma positiva (v1.2.0)', () => {
     expect(ITENS_SEBIS).toHaveLength(16);
     expect(new Set(ITENS_SEBIS.map((i) => i.id)).size).toBe(16);
     const cont = (d: string) => ITENS_SEBIS.filter((i) => i.dimensao === d).length;
     expect([cont('dispositivo'), cont('senhas'), cont('atencao'), cont('atualizacoes')]).toEqual([4, 4, 5, 3]);
-    expect(ITENS_SEBIS.filter((i) => i.invertido).map((i) => i.id)).toEqual([
-      'sebis_05', 'sebis_08', 'sebis_09', 'sebis_10', 'sebis_11', 'sebis_13',
-    ]);
+    expect(ITENS_SEBIS.filter((i) => i.invertido)).toEqual([]);
   });
 });
 
@@ -35,29 +33,22 @@ describe('calcularPontuacao', () => {
     expect(paraEscala100(r.mediaGlobal)).toBe(0);
   });
 
-  it('inverte itens invertidos: tudo "sempre" (5)', () => {
-    const r = calcularPontuacao(todas(5));
-    for (const i of ITENS_SEBIS) expect(r.escoresCorrigidos[i.id]).toBe(i.invertido ? 1 : 5);
-    // senhas: 2 normais (5) + 2 invertidos (1) → 3
-    expect(r.mediasDimensao.senhas).toBe(3);
-    // atenção: 1 normal (5) + 4 invertidos (1) → 9/5
-    expect(r.mediasDimensao.atencao).toBe(9 / 5);
-    expect(r.mediasDimensao.dispositivo).toBe(5);
-    expect(r.mediasDimensao.atualizacoes).toBe(5);
-    // global: 10×5 + 6×1 = 56 / 16
-    expect(r.mediaGlobal).toBe(56 / 16);
+  it('sem itens invertidos: tudo "sempre" (5) → 5; tudo "nunca" (1) → 1', () => {
+    expect(calcularPontuacao(todas(5)).mediaGlobal).toBe(5);
+    expect(calcularPontuacao(todas(1)).mediaGlobal).toBe(1);
   });
 
-  it('inverte itens invertidos: tudo "nunca" (1)', () => {
-    const r = calcularPontuacao(todas(1));
-    expect(r.mediaGlobal).toBe((10 * 1 + 6 * 5) / 16);
+  it('escoreCorrigido continua invertendo quando pedido (regra 6 − resposta)', () => {
+    expect(escoreCorrigido(5, true)).toBe(1);
+    expect(escoreCorrigido(2, true)).toBe(4);
+    expect(escoreCorrigido(2, false)).toBe(2);
   });
 
   it('caso misto: calcula médias sem arredondamento intermediário', () => {
     const s = todas(3);
     s.sebis_01 = 4; s.sebis_02 = 5; s.sebis_03 = 1; s.sebis_04 = 2; // dispositivo: 12/4 = 3
     s.sebis_14 = 5; s.sebis_15 = 4; s.sebis_16 = 4; // atualizações: 13/3
-    s.sebis_09 = 2; // invertido → 4
+    s.sebis_09 = 4;
     const r = calcularPontuacao(s);
     expect(r.mediasDimensao.dispositivo).toBe(3);
     expect(r.mediasDimensao.atualizacoes).toBe(13 / 3);

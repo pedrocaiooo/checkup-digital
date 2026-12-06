@@ -7,12 +7,16 @@
 // Intentions Scale (SeBIS). CHI 2015, p. 2873–2882. DOI 10.1145/2702123.2702249.
 //
 // Os textos em português são TRADUÇÃO/ADAPTAÇÃO própria da equipe, sem validação
-// brasileira. Os enunciados invertidos foram mantidos invertidos, como no original
-// (não reescritos), para preservar a escala; o cálculo aplica 6 − resposta.
+// brasileira. Até a v1.1.0 os enunciados invertidos foram mantidos invertidos, como
+// no original, e o cálculo aplicava 6 − resposta (ver nota da v1.2.0 abaixo).
 //
-// v1.1.0 (06/12/2026): 05, 08 e 10 reescritos sem dupla negação ("Não troco…
-// a não ser…" respondido com "Nunca" confundia). O sentido e a direção
-// (invertido) foram mantidos: "Sempre" continua sendo o comportamento de risco.
+// v1.2.0 (06/12/2026): os 6 itens originalmente invertidos (05, 08, 09, 10, 11
+// e 13) foram reescritos em forma POSITIVA, seguindo a Refined SeBIS (Sawaya et
+// al., CHI 2017), que fez a mesma reescrita. Motivo: com frases que descrevem um
+// hábito ruim, o participante precisava parar para descobrir se "Sempre" era bom
+// ou ruim. Agora, em todos os 16 itens, "Sempre" = hábito mais seguro, e nenhum
+// item é invertido no cálculo. Respostas brutas das versões 1.0.0/1.1.0 seguem a
+// direção antiga (as médias gravadas no envio já estão corrigidas).
 //
 // Conferência (01/12/2026): os 16 enunciados em inglês foram conferidos com a
 // reprodução do formulário em psytests.org e com o apêndice da Refined SeBIS
@@ -23,7 +27,7 @@
 
 import type { Dimensao, ItemSebis, OpcaoComplementar, PerguntaComplementar, RespostaLikert } from '../lib/types';
 
-export const QUESTIONARIO_VERSAO = 'sebis-ptbr-1.1.0';
+export const QUESTIONARIO_VERSAO = 'sebis-ptbr-1.2.0';
 
 const REF = 'Egelman & Peer (2015), SeBIS, CHI 2015, DOI 10.1145/2702123.2702249 — tradução/adaptação PT-BR da equipe, sem validação brasileira';
 
@@ -79,11 +83,11 @@ export const ITENS_SEBIS: ItemSebis[] = [
   // Escolha de senhas (password generation)
   {
     id: 'sebis_05',
-    texto: 'Só troco minhas senhas quando sou obrigado(a), por exemplo quando o site ou o sistema exige a troca.',
+    texto: 'Troco minhas senhas de tempos em tempos, mesmo quando ninguém me obriga.',
     textoOriginal: 'I do not change my passwords, unless I have to.',
     dimensao: 'senhas',
-    invertido: true,
-    referencia: REF,
+    invertido: false,
+    referencia: REF + '. Reescrito em forma positiva ("Sempre" = hábito seguro), como na Refined SeBIS (Sawaya et al., CHI 2017, DOI 10.1145/3025453.3025926); o original acima era invertido.',
   },
   {
     id: 'sebis_06',
@@ -103,36 +107,36 @@ export const ITENS_SEBIS: ItemSebis[] = [
   },
   {
     id: 'sebis_08',
-    texto: 'Só coloco caracteres especiais (como @, # ou !) na senha quando o site exige.',
+    texto: 'Coloco caracteres especiais (como @, # ou !) nas minhas senhas, mesmo quando o site não exige.',
     textoOriginal: "I do not include special characters in my password if it's not required.",
     dimensao: 'senhas',
-    invertido: true,
-    referencia: REF,
+    invertido: false,
+    referencia: REF + '. Reescrito em forma positiva ("Sempre" = hábito seguro), como na Refined SeBIS (Sawaya et al., CHI 2017, DOI 10.1145/3025453.3025926); o original acima era invertido.',
   },
   // Atenção preventiva (proactive awareness)
   {
     id: 'sebis_09',
-    texto: 'Quando alguém me manda um link, eu abro sem antes verificar para onde ele leva.',
+    texto: 'Quando alguém me manda um link, confiro para onde ele leva antes de abrir.',
     textoOriginal: 'When someone sends me a link, I open it without first verifying where it goes.',
     dimensao: 'atencao',
-    invertido: true,
-    referencia: REF,
+    invertido: false,
+    referencia: REF + '. Reescrito em forma positiva ("Sempre" = hábito seguro), como na Refined SeBIS (Sawaya et al., CHI 2017, DOI 10.1145/3025453.3025926); o original acima era invertido.',
   },
   {
     id: 'sebis_10',
-    texto: 'Para saber em qual site estou, me guio pela aparência da página, sem conferir o endereço na barra do navegador.',
+    texto: 'Confiro o endereço na barra do navegador para ter certeza de que estou no site certo.',
     textoOriginal: "I know what website I'm visiting based on its look and feel, rather than by looking at the URL bar.",
     dimensao: 'atencao',
-    invertido: true,
-    referencia: REF,
+    invertido: false,
+    referencia: REF + '. Reescrito em forma positiva ("Sempre" = hábito seguro), como na Refined SeBIS (Sawaya et al., CHI 2017, DOI 10.1145/3025453.3025926); o original acima era invertido.',
   },
   {
     id: 'sebis_11',
-    texto: 'Envio informações em sites sem antes verificar se o envio é seguro (por exemplo, endereço com "https://" ou ícone de cadeado).',
+    texto: 'Antes de enviar informações em um site, confiro se o envio é seguro (por exemplo, endereço com "https://" ou ícone de cadeado).',
     textoOriginal: 'I submit information to websites without first verifying that it will be sent securely (e.g., SSL, "https://", a lock icon).',
     dimensao: 'atencao',
-    invertido: true,
-    referencia: REF,
+    invertido: false,
+    referencia: REF + '. Reescrito em forma positiva ("Sempre" = hábito seguro), como na Refined SeBIS (Sawaya et al., CHI 2017, DOI 10.1145/3025453.3025926); o original acima era invertido.',
   },
   {
     id: 'sebis_12',
@@ -144,11 +148,11 @@ export const ITENS_SEBIS: ItemSebis[] = [
   },
   {
     id: 'sebis_13',
-    texto: 'Se percebo um problema de segurança, continuo o que estava fazendo, porque acho que outra pessoa vai resolver.',
+    texto: 'Se percebo um problema de segurança, tomo uma providência (resolvo ou aviso alguém), em vez de achar que outra pessoa vai resolver.',
     textoOriginal: 'If I discover a security problem, I continue what I was doing because I assume someone else will fix it.',
     dimensao: 'atencao',
-    invertido: true,
-    referencia: REF,
+    invertido: false,
+    referencia: REF + '. Reescrito em forma positiva ("Sempre" = hábito seguro), como na Refined SeBIS (Sawaya et al., CHI 2017, DOI 10.1145/3025453.3025926); o original acima era invertido.',
   },
   // Atualização (updating)
   {
