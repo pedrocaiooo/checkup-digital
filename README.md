@@ -1,6 +1,6 @@
 # Check-up Digital v2.0 — operação
 
-SPA (Vite + React + TS) servida como *static assets* por um Worker Cloudflare, com API em `/api/*` e banco **D1** (`checkup-digital`, binding `DB`). Plano gratuito. Requisitos e plano: `docs/PLANO.md`.
+SPA (Vite + React + TS) servida como *static assets* por um Worker Cloudflare, com API em `/api/*` e banco **D1** (`checkup-digital`, binding `DB`). Plano gratuito. Especificação do projeto: `docs/especificacao-v2.txt`.
 
 ## Pré-requisitos
 - Node 20+ e `npm install`.
@@ -31,7 +31,7 @@ npx wrangler d1 execute checkup-digital --remote --file=codigos.sql
 ```
 Flags: `--sql-only`, `--links-only`. Não coloque nome/contato no `--rotulo`: a associação código ↔ pessoa fica **fora do app**, em arquivo separado da equipe (e `codigos.*` não deve ser comitado).
 
-O código de teste (`is_teste=1`) é cadastrado à parte (migration/seed do Forja); dados feitos com ele nunca contam como resultado.
+O código de teste (`is_teste=1`) é cadastrado à parte (`migrations/0001_init.sql`); dados feitos com ele nunca contam como resultado.
 
 ## Exportar dados (privado, só quem tem acesso à conta)
 ```bash

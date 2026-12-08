@@ -1,5 +1,5 @@
 // Catálogo de ações e regras de recomendação — configuração versionada.
-// Dono: Pena (conteúdo). Qualquer mudança em ações, mapeamentos, limiares ou
+// Qualquer mudança em ações, mapeamentos, limiares ou
 // ordem do catálogo exige nova REGRAS_VERSAO.
 //
 // Regras (documento do projeto, seção 04 — heurísticas educativas da equipe, NÃO validadas):

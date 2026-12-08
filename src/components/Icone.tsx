@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactElement } from 'react';
 
 // Ícones de traço (grade 24×24), desenhados para o Check-up Digital. Sempre decorativos:
-// o significado precisa estar no texto ao lado. Dono: Lume — peça ícones novos ao Lume.
+// o significado precisa estar no texto ao lado.
 const ICONES = {
   pulso: <path d="M2 12h4.5l2-5 3.5 11 3-9 1.6 3H22" />,
   escudo: <path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z" />,

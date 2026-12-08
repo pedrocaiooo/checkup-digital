@@ -1,5 +1,5 @@
 // Contratos compartilhados entre UI (src/), motor (src/lib) e Worker (worker/).
-// Dono: Maestro. Mudanças aqui devem ser combinadas entre Pena e Forja.
+// Tipos compartilhados entre front-end e Worker.
 
 export type Dimensao = 'senhas' | 'dispositivo' | 'atualizacoes' | 'atencao';
 

@@ -1,5 +1,5 @@
 // Questionário do Check-up Digital — configuração versionada.
-// Dono: Pena (conteúdo). Qualquer mudança de texto, ordem, dimensão ou direção
+// Qualquer mudança de texto, ordem, dimensão ou direção
 // de item exige nova QUESTIONARIO_VERSAO.
 //
 // MA_01 — Security Behavior Intentions Scale (SeBIS)

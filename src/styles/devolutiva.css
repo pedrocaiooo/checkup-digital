@@ -1,5 +1,5 @@
-/* Resultado, Plano e Guia — redesign "Pulso" (dona: Pena).
-   Usa só os tokens de src/style.css (docs/DESIGN.md). Cores aqui são decorativas:
+/* Resultado, Plano e Guia — redesign "Pulso".
+   Usa só os tokens de src/style.css. Cores aqui são decorativas:
    a informação sempre está também em texto. */
 
 .devolutiva { --topo-sticky: calc(var(--topo-altura, 4.25rem) + .75rem); }

@@ -1,5 +1,5 @@
 // Textos do site (início, aviso de participação, resultado, guia).
-// Dono: Pena (conteúdo). Linguagem simples, para quem não é da área de tecnologia.
+// Linguagem simples, para quem não é da área de tecnologia.
 
 import type { Dimensao } from '../lib/types';
 
