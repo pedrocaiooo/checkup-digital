@@ -1,5 +1,10 @@
 # Check-up Digital v2.0 — operação
 
+## Acesse
+
+- **Aplicação publicada:** https://checkup-digital.pedrocaioalonso-pc.workers.dev
+- **Código de teste:** `CD-TESTE` — ou abra direto o [convite de teste](https://checkup-digital.pedrocaioalonso-pc.workers.dev/?c=CD-TESTE). Respostas enviadas com ele ficam marcadas como teste e não entram nos resultados.
+
 SPA (Vite + React + TS) servida como *static assets* por um Worker Cloudflare, com API em `/api/*` e banco **D1** (`checkup-digital`, binding `DB`). Plano gratuito. Especificação do projeto: `docs/especificacao-v2.txt`.
 
 ## Pré-requisitos
